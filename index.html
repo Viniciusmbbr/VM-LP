@@ -23,7 +23,11 @@
       <a class="logo" href="#inicio" aria-label="Vinicius Moura Barros, início">VM<span>.</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Abrir menu"><span></span><span></span></button>
       <div class="nav-menu" id="main-menu">
-        <a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+        <a href="#projetos" data-i18n="nav.projects">Projetos</a><a href="#stack" data-i18n="nav.stack">Stack</a><a href="#sobre" data-i18n="nav.about">Sobre</a><a href="#contato" data-i18n="nav.contact">Contato</a>
+        <div class="language-switcher" role="group" aria-label="Escolher idioma" data-i18n-aria="language.label">
+          <button type="button" class="language-option" data-language="pt-BR" aria-label="Português" aria-pressed="true">PT</button>
+          <button type="button" class="language-option" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
       </div>
     </nav>
   </header>
@@ -32,11 +36,11 @@
     <section class="hero section container" aria-labelledby="hero-title">
       <div class="blob blob-a"></div><div class="blob blob-b"></div><div class="blob blob-c"></div>
       <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="availability-dot"></span> Disponível para oportunidades</p>
-        <h1 id="hero-title">Olá, eu sou o <span class="highlight">Vinicius<svg viewBox="0 0 240 18" aria-hidden="true"><path d="M3 12C52 4 132 4 237 11"/></svg></span>.</h1>
+        <p class="eyebrow"><span class="availability-dot"></span> <span data-i18n="availability">Disponível para oportunidades</span></p>
+        <h1 id="hero-title"><span data-i18n="hero.greeting">Olá, eu sou o</span> <span class="highlight">Vinicius<svg viewBox="0 0 240 18" aria-hidden="true"><path d="M3 12C52 4 132 4 237 11"/></svg></span>.</h1>
         <p class="hero-role">Desenvolvedor <span id="rotating-role">Front-end</span><span class="role-caret" aria-hidden="true">_</span></p>
-        <p class="hero-description">Crio produtos digitais funcionais, interfaces cuidadosas e experiências que aproximam pessoas da tecnologia.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#projetos">Ver projetos <span>↓</span></a><a class="button button-secondary" href="#contato">Contato <span>↗</span></a></div>
+        <p class="hero-description" data-i18n="hero.description">Crio produtos digitais funcionais, interfaces cuidadosas e experiências que aproximam pessoas da tecnologia.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#projetos"><span data-i18n="hero.projects">Ver projetos</span> <span>↓</span></a><a class="button button-secondary" href="#contato"><span data-i18n="hero.contact">Contato</span> <span>↗</span></a></div>
       </div>
       <div class="hero-portrait reveal" aria-label="Foto de Vinicius Moura Barros">
         <div class="portrait-glow"></div><div class="portrait-frame"><img src="./assets/profile.png" alt="Foto de Vinicius Moura Barros" fetchpriority="high"><span class="portrait-fallback" aria-hidden="true">VM</span></div>
@@ -48,24 +52,24 @@
     <section class="tech-strip" aria-label="Tecnologias utilizadas"><div class="marquee-track"><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>JAVASCRIPT</span><b>✦</b><span>TYPESCRIPT</span><b>✦</b><span>NODE.JS</span><b>✦</b><span>PYTHON</span><b>✦</b><span>FASTAPI</span><b>✦</b><span>PHP</span><b>✦</b><span>GIT</span><b>✦</b><span>HTML</span><b>✦</b><span>CSS</span><b>✦</b><span>JAVASCRIPT</span><b>✦</b></div></section>
 
     <section class="projects section container" id="projetos" aria-labelledby="projects-title">
-      <div class="section-top reveal"><p class="section-number">01</p><div><p class="eyebrow">Projetos selecionados</p><h2 id="projects-title">Coisas que eu <em>construí.</em></h2></div></div>
+      <div class="section-top reveal"><p class="section-number">01</p><div><p class="eyebrow" data-i18n="projects.eyebrow">Projetos selecionados</p><h2 id="projects-title" data-i18n="projects.title">Coisas que eu <em>construí.</em></h2></div></div>
       <div class="projects-grid" id="projects-grid"></div>
     </section>
 
     <section class="stack section container" id="stack" aria-labelledby="stack-title">
-      <div class="section-top reveal"><p class="section-number">02</p><div><p class="eyebrow">Ferramentas do dia a dia</p><h2 id="stack-title">Minha <em>stack.</em></h2></div></div>
-      <div class="stack-groups reveal"><div class="stack-group"><h3>Front-end</h3><div class="chips"><span>HTML</span><span>CSS e JavaScript</span><span>TypeScript</span><span>React</span><span>Chart.js</span></div></div><div class="stack-group"><h3>Back-end</h3><div class="chips"><span>Python e FastAPI</span><span>Node.js e Express</span><span>PHP</span><span>WebSocket</span></div></div><div class="stack-group"><h3>Banco de dados e ORMs</h3><div class="chips"><span>SQLite</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Alembic</span><span>Prisma</span></div></div><div class="stack-group"><h3>DevOps e ferramentas</h3><div class="chips"><span>Docker</span><span>Git e GitHub</span><span>Figma</span></div></div></div>
+      <div class="section-top reveal"><p class="section-number">02</p><div><p class="eyebrow" data-i18n="stack.eyebrow">Ferramentas do dia a dia</p><h2 id="stack-title" data-i18n="stack.title">Minha <em>stack.</em></h2></div></div>
+      <div class="stack-groups reveal"><div class="stack-group"><h3>Front-end</h3><div class="chips"><span>HTML</span><span data-i18n="stack.cssjs">CSS e JavaScript</span><span>TypeScript</span><span>React</span><span>Chart.js</span></div></div><div class="stack-group"><h3>Back-end</h3><div class="chips"><span data-i18n="stack.pyfastapi">Python e FastAPI</span><span data-i18n="stack.nodeexpress">Node.js e Express</span><span>PHP</span><span>WebSocket</span></div></div><div class="stack-group"><h3 data-i18n="stack.database">Banco de dados e ORMs</h3><div class="chips"><span>SQLite</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Alembic</span><span>Prisma</span></div></div><div class="stack-group"><h3 data-i18n="stack.devops">DevOps e ferramentas</h3><div class="chips"><span>Docker</span><span>Git e GitHub</span><span>Figma</span></div></div></div>
     </section>
 
     <section class="about section container" id="sobre" aria-labelledby="about-title">
-      <div class="section-top reveal"><p class="section-number">03</p><div><p class="eyebrow">Um pouco mais</p><h2 id="about-title">Sobre <em>mim.</em></h2></div></div>
-      <div class="about-grid"><div class="about-copy reveal"><p>Sou desenvolvedor Full Stack com foco em front-end, apaixonado por transformar problemas em experiências digitais simples, úteis e bem construídas.</p><p>Atualmente, estou evoluindo meus conhecimentos como estagiário Full Stack na WS Soluções Web.</p></div><aside class="quick-info reveal"><div><span>Cidade</span><strong>Caruaru, PE, Brasil</strong></div><div><span>Formação</span><strong>ADS · UniFavip Wyden</strong></div><div><span>Atualmente</span><strong>Estagiário Full Stack<br>WS Soluções Web</strong></div><div><span>Disponibilidade</span><strong class="available">● Aberto a oportunidades</strong></div></aside></div>
+      <div class="section-top reveal"><p class="section-number">03</p><div><p class="eyebrow" data-i18n="about.eyebrow">Um pouco mais</p><h2 id="about-title" data-i18n="about.title">Sobre <em>mim.</em></h2></div></div>
+      <div class="about-grid"><div class="about-copy reveal"><p data-i18n="about.p1">Sou desenvolvedor Full Stack com foco em front-end, apaixonado por transformar problemas em experiências digitais simples, úteis e bem construídas.</p><p data-i18n="about.p2">Atualmente, estou evoluindo meus conhecimentos como estagiário Full Stack na WS Soluções Web.</p></div><aside class="quick-info reveal"><div><span data-i18n="about.city">Cidade</span><strong data-i18n="about.cityValue">Caruaru, PE, Brasil</strong></div><div><span data-i18n="about.education">Formação</span><strong>ADS · UniFavip Wyden</strong></div><div><span data-i18n="about.current">Atualmente</span><strong data-i18n="about.currentValue">Estagiário Full Stack<br>WS Soluções Web</strong></div><div><span data-i18n="about.availability">Disponibilidade</span><strong class="available" data-i18n="about.available">● Aberto a oportunidades</strong></div></aside></div>
     </section>
 
-    <section class="contact section container" id="contato" aria-labelledby="contact-title"><div class="contact-card reveal"><p class="section-number">04</p><p class="eyebrow">Entre em contato</p><h2 id="contact-title">Vamos <em>conversar?</em></h2><p>Tem uma ideia, projeto ou oportunidade? Vou adorar ouvir sobre ela.</p><div class="contact-links"><a href="https://www.linkedin.com/in/vinicius-moura-barros" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href="https://github.com/Viniciusmbbr" target="_blank" rel="noreferrer">GitHub <span>↗</span></a></div></div></section>
+    <section class="contact section container" id="contato" aria-labelledby="contact-title"><div class="contact-card reveal"><p class="section-number">04</p><p class="eyebrow" data-i18n="contact.eyebrow">Entre em contato</p><h2 id="contact-title" data-i18n="contact.title">Vamos <em>conversar?</em></h2><p data-i18n="contact.description">Tem uma ideia, projeto ou oportunidade? Vou adorar ouvir sobre ela.</p><div class="contact-links"><a href="https://www.linkedin.com/in/vinicius-moura-barros" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a href="https://github.com/Viniciusmbbr" target="_blank" rel="noreferrer">GitHub <span>↗</span></a></div></div></section>
   </main>
 
-  <footer class="footer container"><span>© <span id="current-year"></span> Vinicius Moura Barros</span><span>Feito com HTML, CSS e JavaScript.</span><a href="#inicio">Voltar ao topo ↑</a></footer>
+  <footer class="footer container"><span>© <span id="current-year"></span> Vinicius Moura Barros</span><span data-i18n="footer.made">Feito com HTML, CSS e JavaScript.</span><a href="#inicio"><span data-i18n="footer.top">Voltar ao topo</span> ↑</a></footer>
   <script src="./js/main.js"></script>
 </body>
 </html>
