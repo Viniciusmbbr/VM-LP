@@ -1,7 +1,13 @@
 const translations = {
   'pt-BR': {
     'nav.projects': 'Projetos', 'nav.stack': 'Stack', 'nav.about': 'Sobre', 'nav.contact': 'Contato',
-    'language.label': 'Escolher idioma', 'availability': 'Disponível para oportunidades',
+    'nav.label': 'Navegação principal', 'logo.label': 'Vinicius Moura Barros, início',
+    'language.label': 'Escolher idioma', 'tech.label': 'Tecnologias utilizadas',
+    'menu.open': 'Abrir menu', 'menu.close': 'Fechar menu', 'meta.title': 'Vinicius Moura Barros — Desenvolvedor Full Stack',
+    'meta.description': 'Portfólio de Vinicius Moura Barros, desenvolvedor Full Stack com foco em front-end.',
+    'meta.ogDescription': 'Portfólio pessoal de Vinicius Moura Barros.', 'meta.locale': 'pt_BR',
+    'availability': 'Disponível para oportunidades', 'hero.role': 'Desenvolvedor',
+    'hero.portrait': 'Foto de Vinicius Moura Barros', 'badge': 'DISPONÍVEL PARA PROJETOS • ',
     'hero.greeting': 'Olá, eu sou o',
     'hero.description': 'Crio produtos digitais funcionais, interfaces cuidadosas e experiências que aproximam pessoas da tecnologia.',
     'hero.projects': 'Ver projetos', 'hero.contact': 'Contato',
@@ -12,6 +18,7 @@ const translations = {
     'contact.description': 'Tem uma ideia, projeto ou oportunidade? Vou adorar ouvir sobre ela.',
     'footer.made': 'Feito com HTML, CSS e JavaScript.', 'footer.top': 'Voltar ao topo',
     'stack.cssjs': 'CSS e JavaScript', 'stack.pyfastapi': 'Python e FastAPI', 'stack.nodeexpress': 'Node.js e Express',
+    'stack.frontend': 'Front-end', 'stack.backend': 'Back-end', 'stack.git': 'Git e GitHub',
     'stack.database': 'Banco de dados e ORMs', 'stack.devops': 'DevOps e ferramentas',
     'about.p1': 'Sou desenvolvedor Full Stack com foco em front-end, apaixonado por transformar problemas em experiências digitais simples, úteis e bem construídas.',
     'about.p2': 'Atualmente, estou evoluindo meus conhecimentos como estagiário Full Stack na WS Soluções Web.',
@@ -28,7 +35,13 @@ const translations = {
   },
   en: {
     'nav.projects': 'Projects', 'nav.stack': 'Stack', 'nav.about': 'About', 'nav.contact': 'Contact',
-    'language.label': 'Choose language', 'availability': 'Available for opportunities',
+    'nav.label': 'Main navigation', 'logo.label': 'Vinicius Moura Barros, home',
+    'language.label': 'Choose language', 'tech.label': 'Technologies used',
+    'menu.open': 'Open menu', 'menu.close': 'Close menu', 'meta.title': 'Vinicius Moura Barros — Full Stack Developer',
+    'meta.description': 'Portfolio of Vinicius Moura Barros, a Full Stack developer focused on front-end development.',
+    'meta.ogDescription': 'Personal portfolio of Vinicius Moura Barros.', 'meta.locale': 'en_US',
+    'availability': 'Available for opportunities', 'hero.role': 'Developer',
+    'hero.portrait': 'Photo of Vinicius Moura Barros', 'badge': 'AVAILABLE FOR PROJECTS • ',
     'hero.greeting': 'Hi, I am',
     'hero.description': 'I build functional digital products, thoughtful interfaces, and experiences that bring people closer to technology.',
     'hero.projects': 'View projects', 'hero.contact': 'Contact',
@@ -39,6 +52,7 @@ const translations = {
     'contact.description': 'Have an idea, project, or opportunity? I would love to hear about it.',
     'footer.made': 'Built with HTML, CSS and JavaScript.', 'footer.top': 'Back to top',
     'stack.cssjs': 'CSS and JavaScript', 'stack.pyfastapi': 'Python and FastAPI', 'stack.nodeexpress': 'Node.js and Express',
+    'stack.frontend': 'Front-end', 'stack.backend': 'Back-end', 'stack.git': 'Git and GitHub',
     'stack.database': 'Databases and ORMs', 'stack.devops': 'DevOps and tools',
     'about.p1': 'I am a Full Stack developer focused on front-end development, passionate about turning problems into simple, useful, and well-crafted digital experiences.',
     'about.p2': 'I am currently growing my skills as a Full Stack intern at WS Soluções Web.',
@@ -59,7 +73,7 @@ const projectData = [
   { tags: ['Node.js', 'Express', 'Prisma', 'SQLite', 'Chart.js'], image: './assets/projects/fintrack.png', size: 'regular' },
   { tags: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'JavaScript', 'Chart.js'], image: './assets/projects/pharmacyerp.webp', size: 'featured' },
   { tags: ['Python', 'MQTT', 'JavaScript', 'Docker'], image: './assets/projects/carcollision-iot.webp', size: 'regular' },
-  { tags: ['IA', 'Hackathon'], image: './assets/projects/class-ai.webp', size: 'regular' }
+  { tags: ['AI', 'Hackathon'], image: './assets/projects/class-ai.webp', size: 'regular' }
 ];
 
 const projectGrid = document.querySelector('#projects-grid');
@@ -72,13 +86,19 @@ function renderProjects(language) {
     return `
       <article class="project-card ${data.size === 'featured' ? 'project-featured' : ''} reveal" style="--delay:${index * 80}ms" tabindex="0">
         <div class="project-image"><img src="${data.image}" alt="${copy['project.image']} ${project.name}" loading="lazy"><span class="image-fallback" aria-hidden="true">${project.emoji}</span><span class="project-status">${project.status}</span></div>
-        <div class="project-content"><p class="project-kicker">${project.emoji} &nbsp;${project.subtitle}</p><h3>${project.name}</h3><p>${project.description}</p><div class="project-tags">${data.tags.map(tag => `<span>${tag}</span>`).join('')}</div><div class="project-links"><a href="#" aria-label="${copy['project.demo']}: ${project.name}">${copy['project.demo']} <span>↗</span></a><a href="#" aria-label="${copy['project.code']}: ${project.name}">${copy['project.code']} <span>↗</span></a></div></div>
+        <div class="project-content"><p class="project-kicker">${project.emoji} &nbsp;${project.subtitle}</p><h3>${project.name}</h3><p>${project.description}</p><div class="project-tags">${data.tags.map(tag => `<span>${language === 'pt-BR' && tag === 'AI' ? 'IA' : tag}</span>`).join('')}</div><div class="project-links"><a href="#" aria-label="${copy['project.demo']}: ${project.name}">${copy['project.demo']} <span>↗</span></a><a href="#" aria-label="${copy['project.code']}: ${project.name}">${copy['project.code']} <span>↗</span></a></div></div>
       </article>`;
   }).join('');
   projectGrid.querySelectorAll('img').forEach(image => image.addEventListener('error', () => {
     image.hidden = true;
     image.parentElement.classList.add('has-fallback');
   }));
+  if (cursor && window.matchMedia('(pointer: fine)').matches) {
+    projectGrid.querySelectorAll('a, button, .project-card').forEach(element => {
+      element.addEventListener('mouseenter', () => cursor.classList.add('is-large'));
+      element.addEventListener('mouseleave', () => cursor.classList.remove('is-large'));
+    });
+  }
   if (revealObserver) projectGrid.querySelectorAll('.reveal').forEach(item => revealObserver.observe(item));
 }
 
@@ -87,26 +107,42 @@ const menuButton = document.querySelector('.menu-toggle');
 const menu = document.querySelector('#main-menu');
 menuButton.addEventListener('click', () => {
   const open = menu.classList.toggle('is-open');
+  const copy = translations[currentLanguage];
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  menuButton.setAttribute('aria-label', open ? copy['menu.close'] : copy['menu.open']);
 });
 document.querySelectorAll('.nav-menu a').forEach(link => link.addEventListener('click', () => {
   menu.classList.remove('is-open');
   menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Abrir menu');
+  menuButton.setAttribute('aria-label', translations[currentLanguage]['menu.open']);
 }));
 
 // Seleção e aplicação de idioma.
 const languageButtons = document.querySelectorAll('[data-language]');
 const roleElement = document.querySelector('#rotating-role');
 let roleIndex = 0;
-let currentLanguage = localStorage.getItem('portfolio-language') || 'pt-BR';
+
+function readSavedLanguage() {
+  try {
+    const savedLanguage = window.localStorage.getItem('portfolio-language');
+    return translations[savedLanguage] ? savedLanguage : 'pt-BR';
+  } catch (error) {
+    console.warn('Idioma salvo indisponível; usando português.', error);
+    return 'pt-BR';
+  }
+}
+
+let currentLanguage = readSavedLanguage();
 
 function applyLanguage(language) {
   const copy = translations[language] || translations['pt-BR'];
   currentLanguage = translations[language] ? language : 'pt-BR';
   document.documentElement.lang = currentLanguage;
-  localStorage.setItem('portfolio-language', currentLanguage);
+  try {
+    window.localStorage.setItem('portfolio-language', currentLanguage);
+  } catch (error) {
+    console.warn('Não foi possível salvar a preferência de idioma.', error);
+  }
 
   document.querySelectorAll('[data-i18n]').forEach(element => {
     const key = element.dataset.i18n;
@@ -117,6 +153,16 @@ function applyLanguage(language) {
   document.querySelectorAll('[data-i18n-aria]').forEach(element => {
     element.setAttribute('aria-label', copy[element.dataset.i18nAria]);
   });
+  document.querySelectorAll('[data-i18n-content]').forEach(element => {
+    element.setAttribute('content', copy[element.dataset.i18nContent]);
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(element => {
+    element.textContent = copy[element.dataset.i18nTitle];
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(element => {
+    element.setAttribute('alt', copy[element.dataset.i18nAlt]);
+  });
+  menuButton.setAttribute('aria-label', menu.classList.contains('is-open') ? copy['menu.close'] : copy['menu.open']);
   languageButtons.forEach(button => {
     const active = button.dataset.language === currentLanguage;
     button.classList.toggle('is-active', active);

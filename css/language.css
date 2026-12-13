@@ -1,0 +1,52 @@
+.language-switcher {
+  display: flex;
+  align-items: center;
+  margin-left: 4px;
+}
+
+.language-option {
+  min-width: 0;
+  height: auto;
+  padding: 4px 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.language-option + .language-option::before {
+  content: "/";
+  margin-right: 7px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.language-option:hover,
+.language-option.is-active {
+  background: transparent;
+  color: var(--blue);
+}
+
+.language-option.is-active {
+  font-weight: 700;
+}
+
+.language-option:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.hero-actions .button > span:first-child {
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .language-switcher {
+    margin: 4px 0 0;
+  }
+}
